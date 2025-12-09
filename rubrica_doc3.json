@@ -1,0 +1,324 @@
+{
+  "rubrica": {
+    "nombre": "Trabajo Práctico Integrador Documento 3 (Final)",
+    "descripcion": "Sistema de Gestión de Datos de Países - Listas Paralelas y Diccionarios",
+    "materia": "Programación 1",
+    "puntaje_total": 100,
+    "nota_aprobacion": 60,
+    "requisito_adicional": "Defensa oral obligatoria"
+  },
+  "criterios": [
+    {
+      "id": 1,
+      "nombre": "Uso de Listas Paralelas Sincronizadas",
+      "peso": 25,
+      "puntos": 25,
+      "concepto": "Las listas paralelas son múltiples listas donde el índice i representa la misma entidad en todas las listas. Deben mantenerse sincronizadas en todas las operaciones.",
+      "requisitos": [
+        {"codigo": "LP-01", "descripcion": "Declaración de 4 listas paralelas globales", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "LP-02", "descripcion": "Sincronización en append() (agregar a TODAS las listas)", "obligatorio": true, "puntos": 5.0},
+        {"codigo": "LP-03", "descripcion": "Recorrido con índice común (for i in range(len(...)):)", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "LP-04", "descripcion": "Acceso correcto por índice en todas las listas", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "LP-05", "descripcion": "Sincronización en carga de CSV (4 append simultáneos)", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "LP-06", "descripcion": "Uso de global para modificar listas en funciones", "obligatorio": true, "puntos": 4.0}
+      ],
+      "listas_requeridas": [
+        {"nombre": "nombres", "tipo": "Lista de strings"},
+        {"nombre": "poblaciones", "tipo": "Lista de enteros"},
+        {"nombre": "superficies", "tipo": "Lista de enteros"},
+        {"nombre": "continentes", "tipo": "Lista de strings"}
+      ],
+      "penalizaciones": [
+        {"situacion": "Solo agrega a algunas listas (no sincronizado)", "penalizacion": -5},
+        {"situacion": "Usa lista de diccionarios en lugar de listas paralelas", "penalizacion": -25},
+        {"situacion": "No usa listas", "penalizacion": -25}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "25 pts", "descripcion": "Listas paralelas correctas, sincronización perfecta en todas las operaciones"},
+        {"nivel": "Muy Bueno", "rango": "20-24 pts", "descripcion": "Buen uso con mínimos problemas de sincronización"},
+        {"nivel": "Bueno", "rango": "15-19 pts", "descripcion": "Uso adecuado pero con algunos problemas"},
+        {"nivel": "Regular", "rango": "8-14 pts", "descripcion": "Problemas de sincronización evidentes"},
+        {"nivel": "Insuficiente", "rango": "0-7 pts", "descripcion": "No usa listas paralelas o están desincronizadas"}
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Carga y Manejo de Archivos CSV",
+      "peso": 15,
+      "puntos": 15,
+      "requisitos": [
+        {"codigo": "CSV-01", "descripcion": "Apertura con with open(..., encoding=\"utf-8\")", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "CSV-02", "descripcion": "Saltar encabezado con archivo.readline()", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "CSV-03", "descripcion": "Lectura línea por línea con for linea in archivo:", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "CSV-04", "descripcion": "Uso de strip() para limpiar línea", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "CSV-05", "descripcion": "Uso de split(\",\") para separar campos", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "CSV-06", "descripcion": "Conversión con int() para campos numéricos", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "CSV-07", "descripcion": "Captura FileNotFoundError", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "CSV-08", "descripcion": "Captura ValueError e IndexError en líneas", "obligatorio": true, "puntos": 1.0}
+      ],
+      "penalizaciones": [
+        {"situacion": "No usa with open() (usa open() sin cerrar)", "penalizacion": -3},
+        {"situacion": "No salta encabezado", "penalizacion": -2},
+        {"situacion": "No convierte a int() los campos numéricos", "penalizacion": -2},
+        {"situacion": "No captura FileNotFoundError (programa crashea)", "penalizacion": -3}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Lectura correcta, manejo de errores completo, datos convertidos"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Lectura correcta con manejo básico de errores"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Lectura funcional con problemas menores"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Lectura parcial o errores no manejados"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "No lee CSV o errores graves"}
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Uso de Diccionario como Acumulador",
+      "peso": 10,
+      "puntos": 10,
+      "concepto": "El diccionario acumulador es un patrón donde se usa un diccionario para contar o agrupar elementos. La clave identifica la categoría y el valor almacena el conteo.",
+      "requisitos": [
+        {"codigo": "DICT-01", "descripcion": "Crea diccionario vacío conteo = {}", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "DICT-02", "descripcion": "Verifica existencia con if clave in diccionario:", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "DICT-03", "descripcion": "Incrementa valor si existe", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "DICT-04", "descripcion": "Inicializa en 1 si no existe", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "DICT-05", "descripcion": "Recorre diccionario con for clave in diccionario:", "obligatorio": true, "puntos": 1.0}
+      ],
+      "penalizaciones": [
+        {"situacion": "No usa diccionario para conteo por continente", "penalizacion": -10},
+        {"situacion": "Usa método .get() o defaultdict (no enseñado)", "penalizacion": -3},
+        {"situacion": "No verifica existencia con in", "penalizacion": -3}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "10 pts", "descripcion": "Diccionario acumulador correcto para conteo por continente"},
+        {"nivel": "Muy Bueno", "rango": "8-9 pts", "descripcion": "Diccionario correcto con mínimos ajustes"},
+        {"nivel": "Bueno", "rango": "6-7 pts", "descripcion": "Uso funcional pero mejorable"},
+        {"nivel": "Regular", "rango": "3-5 pts", "descripcion": "Uso parcial o incorrecto"},
+        {"nivel": "Insuficiente", "rango": "0-2 pts", "descripcion": "No usa diccionarios"}
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Algoritmo de Ordenamiento Burbuja",
+      "peso": 15,
+      "puntos": 15,
+      "concepto": "El algoritmo burbuja compara elementos adyacentes e intercambia si están en orden incorrecto. CRÍTICO: Al usar listas paralelas, el intercambio debe realizarse en TODAS las listas para mantener la sincronización.",
+      "requisitos": [
+        {"codigo": "SORT-01", "descripcion": "Dos bucles for anidados correctos", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "SORT-02", "descripcion": "Comparación de elementos adyacentes", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SORT-03", "descripcion": "Intercambio con variable auxiliar", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SORT-04", "descripcion": "Intercambio en lista nombres", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SORT-05", "descripcion": "Intercambio en lista poblaciones", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SORT-06", "descripcion": "Intercambio en lista superficies", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SORT-07", "descripcion": "Intercambio en lista continentes", "obligatorio": true, "puntos": 2.0}
+      ],
+      "importancia_sincronizacion": "Si solo intercambiamos poblaciones (INCORRECTO), los datos quedan corruptos. Se debe intercambiar en TODAS las listas para mantener la integridad.",
+      "penalizaciones": [
+        {"situacion": "Solo intercambia en una lista (datos corruptos)", "penalizacion": -10},
+        {"situacion": "Usa sorted() o .sort()", "penalizacion": -15},
+        {"situacion": "Usa lambda", "penalizacion": -5},
+        {"situacion": "No usa variable auxiliar para intercambio", "penalizacion": -2},
+        {"situacion": "Bucles for incorrectos", "penalizacion": -3}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Burbuja correcto, intercambio en TODAS las listas"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Ordenamiento correcto con intercambio casi completo"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Ordenamiento funcional pero con problemas de sincronización"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Ordenamiento parcial o sin sincronización"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "Ordenamiento incorrecto o ausente"}
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Búsquedas, Filtros y Estadísticas",
+      "peso": 15,
+      "puntos": 15,
+      "requisitos": [
+        {"codigo": "STAT-01", "descripcion": "Búsqueda de máximo con for (retorna índice)", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "STAT-02", "descripcion": "Búsqueda de mínimo con for (retorna índice)", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "STAT-03", "descripcion": "Cálculo de promedio con suma y división", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "STAT-04", "descripcion": "Filtro por continente funcional", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "STAT-05", "descripcion": "Filtro por rango de población", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "STAT-06", "descripcion": "Búsqueda por nombre (parcial, case-insensitive)", "obligatorio": true, "puntos": 2.0}
+      ],
+      "penalizaciones": [
+        {"situacion": "Usa max() o min() con key=lambda", "penalizacion": -5},
+        {"situacion": "No usa .lower() en búsquedas", "penalizacion": -2},
+        {"situacion": "Divide por cero (sin verificar lista vacía)", "penalizacion": -2}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Todas las funciones implementadas correctamente"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Funciones correctas con mínimos ajustes"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Mayoría implementadas"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Implementación parcial"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "Faltan funciones críticas"}
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Modularización con Funciones",
+      "peso": 10,
+      "puntos": 10,
+      "requisitos": [
+        {"codigo": "FUNC-01", "descripcion": "Función cargar_csv()", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "FUNC-02", "descripcion": "Función agregar_pais()", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "FUNC-03", "descripcion": "Función mostrar_todos_los_paises()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "FUNC-04", "descripcion": "Funciones de ordenamiento (al menos 2)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "FUNC-05", "descripcion": "Funciones de filtrado (al menos 2)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "FUNC-06", "descripcion": "Función mostrar_estadisticas()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "FUNC-07", "descripcion": "Función main() con match-case", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "FUNC-08", "descripcion": "Uso de if __name__ == \"__main__\": main()", "obligatorio": true, "puntos": 1.0}
+      ],
+      "funciones_obligatorias": [
+        {"funcion": "cargar_csv(ruta)", "retorno": "int", "descripcion": "Lee CSV y carga en listas paralelas"},
+        {"funcion": "agregar_pais()", "retorno": "None", "descripcion": "Solicita datos y agrega a las listas"},
+        {"funcion": "mostrar_todos_los_paises()", "retorno": "None", "descripcion": "Muestra todos los países"},
+        {"funcion": "buscar_pais(texto)", "retorno": "None", "descripcion": "Busca y muestra coincidencias"},
+        {"funcion": "filtrar_por_continente(cont)", "retorno": "None", "descripcion": "Filtra por continente"},
+        {"funcion": "ordenar_por_poblacion(asc)", "retorno": "None", "descripcion": "Ordena las listas"},
+        {"funcion": "contar_paises_por_continente()", "retorno": "dict", "descripcion": "Diccionario acumulador"},
+        {"funcion": "mostrar_estadisticas()", "retorno": "None", "descripcion": "Muestra estadísticas"},
+        {"funcion": "main()", "retorno": "None", "descripcion": "Orquesta el programa"}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "10 pts", "descripcion": "Todas las funciones con responsabilidad única"},
+        {"nivel": "Muy Bueno", "rango": "8-9 pts", "descripcion": "Funciones correctas con mínimos ajustes"},
+        {"nivel": "Bueno", "rango": "6-7 pts", "descripcion": "Mayoría de funciones correctas"},
+        {"nivel": "Regular", "rango": "3-5 pts", "descripcion": "Funciones presentes pero mal organizadas"},
+        {"nivel": "Insuficiente", "rango": "0-2 pts", "descripcion": "Sin modularización adecuada"}
+      ]
+    },
+    {
+      "id": 7,
+      "nombre": "Manejo de Excepciones",
+      "peso": 5,
+      "puntos": 5,
+      "requisitos": [
+        {"codigo": "EXC-01", "descripcion": "try/except FileNotFoundError en lectura CSV", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "EXC-02", "descripcion": "try/except ValueError en conversión de datos CSV", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "EXC-03", "descripcion": "try/except ValueError en entrada de datos numéricos", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "EXC-04", "descripcion": "Mensajes de error claros", "obligatorio": true, "puntos": 1.0}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "5 pts", "descripcion": "Excepciones en todos los puntos críticos"},
+        {"nivel": "Muy Bueno", "rango": "4 pts", "descripcion": "Excepciones en mayoría de casos"},
+        {"nivel": "Bueno", "rango": "3 pts", "descripcion": "Excepciones básicas"},
+        {"nivel": "Regular", "rango": "1-2 pts", "descripcion": "Algunas excepciones faltantes"},
+        {"nivel": "Insuficiente", "rango": "0 pts", "descripcion": "Sin manejo de excepciones"}
+      ]
+    },
+    {
+      "id": 8,
+      "nombre": "Documentación y Estilo",
+      "peso": 5,
+      "puntos": 5,
+      "requisitos": [
+        {"codigo": "DOC-01", "descripcion": "Docstring en funciones principales", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "DOC-02", "descripcion": "Comentarios explicativos en secciones críticas", "obligatorio": false, "puntos": 1.0},
+        {"codigo": "DOC-03", "descripcion": "Indentación consistente (4 espacios)", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-04", "descripcion": "Encabezado del programa", "obligatorio": false, "puntos": 1.0}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "5 pts", "descripcion": "Documentación completa, código legible"},
+        {"nivel": "Muy Bueno", "rango": "4 pts", "descripcion": "Buena documentación"},
+        {"nivel": "Bueno", "rango": "3 pts", "descripcion": "Documentación básica"},
+        {"nivel": "Regular", "rango": "1-2 pts", "descripcion": "Poca documentación"},
+        {"nivel": "Insuficiente", "rango": "0 pts", "descripcion": "Sin documentación"}
+      ]
+    }
+  ],
+  "restricciones": {
+    "elementos_prohibidos": [
+      {"elemento": "Uso de clases (class)", "penalizacion": -15},
+      {"elemento": "Uso de lambda", "penalizacion": -10},
+      {"elemento": "Uso de list comprehension", "penalizacion": -5},
+      {"elemento": "Uso de sorted() con key", "penalizacion": -10},
+      {"elemento": "Uso de max()/min() con key", "penalizacion": -5},
+      {"elemento": "Uso de librerías externas", "penalizacion": -10},
+      {"elemento": "Lista de diccionarios en lugar de listas paralelas", "penalizacion": -25},
+      {"elemento": "Código copiado de otro estudiante", "penalizacion": "0 pts + Sanción académica"}
+    ],
+    "elementos_obligatorios": [
+      {"elemento": "Listas paralelas sincronizadas", "penalizacion_si_falta": -25},
+      {"elemento": "Diccionario acumulador", "penalizacion_si_falta": -10},
+      {"elemento": "Lectura de archivo CSV", "penalizacion_si_falta": -15},
+      {"elemento": "Algoritmo burbuja con intercambio sincronizado", "penalizacion_si_falta": -15},
+      {"elemento": "Funciones (def)", "penalizacion_si_falta": -10},
+      {"elemento": "match-case en menú", "penalizacion_si_falta": -5}
+    ],
+    "penalizaciones_adicionales": [
+      {"situacion": "El programa no ejecuta (errores de sintaxis)", "penalizacion": -20},
+      {"situacion": "El programa tiene errores de ejecución graves", "penalizacion": -10},
+      {"situacion": "Datos corruptos después de ordenar (no sincronizado)", "penalizacion": -15},
+      {"situacion": "No se presenta el informe escrito", "penalizacion": -10},
+      {"situacion": "Informe incompleto", "penalizacion": -5}
+    ]
+  },
+  "defensa_oral": {
+    "obligatoria": true,
+    "importancia": "Sin defensa oral aprobada, la nota del trabajo será 0 (cero) independientemente del puntaje obtenido en el código",
+    "aspectos_evaluados": [
+      {"aspecto": "Comprensión de listas", "descripcion": "Explicar qué es una lista, operaciones básicas", "impacto": "Puede reducir nota", "criticidad": "Normal"},
+      {"aspecto": "Comprensión de listas paralelas", "descripcion": "Explicar qué son, por qué se sincronizan", "impacto": "Puede reducir nota significativamente", "criticidad": "CRÍTICO"},
+      {"aspecto": "Comprensión de diccionarios", "descripcion": "Explicar qué es, cómo se usa como acumulador", "impacto": "Puede reducir nota", "criticidad": "Normal"},
+      {"aspecto": "Manejo de archivos CSV", "descripcion": "Explicar lectura línea por línea", "impacto": "Puede reducir nota", "criticidad": "Normal"},
+      {"aspecto": "Algoritmo burbuja", "descripcion": "Explicar paso a paso, por qué intercambiar en todas las listas", "impacto": "Puede reducir nota significativamente", "criticidad": "CRÍTICO"},
+      {"aspecto": "Modificaciones en vivo", "descripcion": "Realizar cambios solicitados por el docente", "impacto": "Puede reducir nota", "criticidad": "Normal"}
+    ],
+    "preguntas_tipicas": {
+      "listas_y_paralelas": [
+        "¿Qué es una lista? ¿Cómo se agrega un elemento?",
+        "¿Qué son las listas paralelas? ¿Por qué se llaman 'sincronizadas'?",
+        "¿Qué pasa si agrego un país solo a la lista de nombres pero no a las demás?",
+        "¿Por qué usas for i in range(len(nombres)): en lugar de for nombre in nombres:?"
+      ],
+      "diccionarios": [
+        "¿Qué es un diccionario?",
+        "¿Cómo usaste el diccionario como acumulador?",
+        "¿Por qué verificas con if continente in conteo: antes de incrementar?"
+      ],
+      "archivos_csv": [
+        "¿Cómo se lee un archivo CSV línea por línea?",
+        "¿Para qué sirve strip() y split(\",\")?",
+        "¿Qué excepciones manejaste en la lectura del archivo?"
+      ],
+      "ordenamiento": [
+        "¿Cómo funciona el algoritmo de ordenamiento burbuja?",
+        "¿Por qué es CRÍTICO intercambiar en TODAS las listas al ordenar?",
+        "¿Qué pasaría si solo intercambiaras en la lista de poblaciones?",
+        "Muéstrame paso a paso cómo ordenas 3 países por población."
+      ],
+      "modificaciones_vivo": [
+        "Agregá un filtro por densidad poblacional",
+        "Modificá el ordenamiento para ordenar por densidad"
+      ]
+    },
+    "resultados": [
+      {"resultado": "Aprobada", "consecuencia": "Se mantiene el puntaje del trabajo"},
+      {"resultado": "Aprobada con observaciones", "consecuencia": "Se puede reducir hasta 20% del puntaje"},
+      {"resultado": "No aprobada", "consecuencia": "Nota final: 0 (cero) - Debe rehacer el trabajo"}
+    ]
+  },
+  "comparacion_doc2_vs_doc3": [
+    {"aspecto": "Listas", "doc2": "Prohibido", "doc3": "Obligatorio"},
+    {"aspecto": "Listas paralelas", "doc2": "No aplica", "doc3": "Obligatorio"},
+    {"aspecto": "Diccionarios", "doc2": "Prohibido", "doc3": "Obligatorio (acumulador)"},
+    {"aspecto": "Archivos CSV", "doc2": "Prohibido", "doc3": "Obligatorio"},
+    {"aspecto": "Ordenamiento", "doc2": "No aplica", "doc3": "Burbuja obligatorio"},
+    {"aspecto": "Datos", "doc2": "Un solo país", "doc3": "Múltiples países"},
+    {"aspecto": "Funciones", "doc2": "Obligatorio", "doc3": "Obligatorio"},
+    {"aspecto": "Excepciones", "doc2": "Obligatorio", "doc3": "Obligatorio"},
+    {"aspecto": "match-case", "doc2": "En main()", "doc3": "En main()"}
+  ],
+  "conversion_nota": [
+    {"puntaje_min": 95, "puntaje_max": 100, "nota": 10, "situacion": "Excelente"},
+    {"puntaje_min": 85, "puntaje_max": 94, "nota": 9, "situacion": "Muy Bueno"},
+    {"puntaje_min": 75, "puntaje_max": 84, "nota": 8, "situacion": "Muy Bueno"},
+    {"puntaje_min": 65, "puntaje_max": 74, "nota": 7, "situacion": "Bueno"},
+    {"puntaje_min": 60, "puntaje_max": 64, "nota": 6, "situacion": "Aprobado"},
+    {"puntaje_min": 50, "puntaje_max": 59, "nota": 5, "situacion": "Insuficiente"},
+    {"puntaje_min": 40, "puntaje_max": 49, "nota": 4, "situacion": "Insuficiente"},
+    {"puntaje_min": 30, "puntaje_max": 39, "nota": 3, "situacion": "Insuficiente"},
+    {"puntaje_min": 20, "puntaje_max": 29, "nota": 2, "situacion": "Insuficiente"},
+    {"puntaje_min": 0, "puntaje_max": 19, "nota": 1, "situacion": "Insuficiente"}
+  ]
+}

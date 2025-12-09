@@ -1,0 +1,231 @@
+{
+  "rubrica": {
+    "nombre": "Trabajo Práctico Integrador Documento 1",
+    "descripcion": "Sistema de Análisis Demográfico de Países",
+    "materia": "Programación 1",
+    "puntaje_total": 100,
+    "nota_aprobacion": 60,
+    "requisito_adicional": "Defensa oral obligatoria"
+  },
+  "criterios": [
+    {
+      "id": 1,
+      "nombre": "Uso de Variables",
+      "peso": 10,
+      "puntos": 10,
+      "requisitos": [
+        {"codigo": "VAR-01", "descripcion": "Declaración de variable nombre_pais (string)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "VAR-02", "descripcion": "Declaración de variable poblacion (entero)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "VAR-03", "descripcion": "Declaración de variable superficie (float)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "VAR-04", "descripcion": "Declaración de variable continente (string)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "VAR-05", "descripcion": "Declaración de variable tasa_crecimiento (float)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "VAR-06", "descripcion": "Nombres significativos en formato snake_case", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "VAR-07", "descripcion": "Inicialización adecuada de variables", "obligatorio": true, "puntos": 1.0}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "10 pts", "descripcion": "Todas las variables declaradas correctamente con nombres significativos en snake_case, tipos correctos e inicialización adecuada"},
+        {"nivel": "Muy Bueno", "rango": "8-9 pts", "descripcion": "Variables correctas con mínimos desvíos en nomenclatura o inicialización"},
+        {"nivel": "Bueno", "rango": "6-7 pts", "descripcion": "Mayoría de variables correctas, algunos nombres poco descriptivos"},
+        {"nivel": "Regular", "rango": "4-5 pts", "descripcion": "Variables funcionales pero con problemas de nomenclatura o tipos incorrectos"},
+        {"nivel": "Insuficiente", "rango": "0-3 pts", "descripcion": "Variables incorrectas, nombres sin significado, tipos inadecuados o faltantes"}
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Estructuras Secuenciales y Cálculos",
+      "peso": 15,
+      "puntos": 15,
+      "requisitos": [
+        {"codigo": "SEC-01", "descripcion": "Entrada de datos con input() correctamente implementada", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "SEC-02", "descripcion": "Conversión de tipos (casting) adecuada: int(), float()", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SEC-03", "descripcion": "Cálculo correcto de densidad poblacional", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "SEC-04", "descripcion": "Cálculo correcto de crecimiento poblacional acumulativo", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "SEC-05", "descripcion": "Salida de datos con print() formateada", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "SEC-06", "descripcion": "Uso correcto de f-strings para formateo", "obligatorio": false, "puntos": 1.0},
+        {"codigo": "SEC-07", "descripcion": "Formateo numérico (separadores de miles, decimales)", "obligatorio": false, "puntos": 1.0}
+      ],
+      "formulas": [
+        {"calculo": "Densidad Poblacional", "formula": "densidad = poblacion / superficie", "ubicacion": "Opción 2"},
+        {"calculo": "Crecimiento Anual", "formula": "poblacion_nueva = poblacion_actual * (1 + tasa/100)", "ubicacion": "Opción 4"},
+        {"calculo": "Crecimiento Total", "formula": "crecimiento = poblacion_final - poblacion_inicial", "ubicacion": "Opción 4"},
+        {"calculo": "Porcentaje Crecimiento", "formula": "porcentaje = (crecimiento / poblacion_inicial) * 100", "ubicacion": "Opción 4"}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Secuencias lógicas perfectas, todos los cálculos correctos, formateo profesional de salida"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Secuencias correctas con formateo adecuado, cálculos sin errores"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Cálculos correctos, formateo básico funcional"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Algunos errores en cálculos o secuencias desordenadas"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "Errores graves en cálculos o secuencias ilógicas"}
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Estructuras Condicionales Clásicas",
+      "peso": 25,
+      "puntos": 25,
+      "requisitos": [
+        {"codigo": "COND-01", "descripcion": "Implementación de if simple", "obligatorio": true, "puntos": 5.0, "detalle": "Evalúa si población > 10,000,000"},
+        {"codigo": "COND-02", "descripcion": "Implementación de if-else", "obligatorio": true, "puntos": 5.0, "detalle": "Evalúa si superficie > 1,000,000 km²"},
+        {"codigo": "COND-03", "descripcion": "Implementación de if-elif-else", "obligatorio": true, "puntos": 7.0, "detalle": "Clasificación poblacional: >50M, >=10M, else"},
+        {"codigo": "COND-04", "descripcion": "Implementación de condicionales anidadas", "obligatorio": true, "puntos": 8.0, "detalle": "Análisis regional América (30M)"}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "25 pts", "descripcion": "Todos los tipos de condicionales implementados correctamente"},
+        {"nivel": "Muy Bueno", "rango": "20-24 pts", "descripcion": "Todos los tipos presentes con mínimos errores lógicos"},
+        {"nivel": "Bueno", "rango": "15-19 pts", "descripcion": "Mayoría de tipos implementados correctamente"},
+        {"nivel": "Regular", "rango": "8-14 pts", "descripcion": "Faltan tipos de condicionales o hay errores lógicos significativos"},
+        {"nivel": "Insuficiente", "rango": "0-7 pts", "descripcion": "Condicionales incorrectas, faltantes o mal estructuradas"}
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Uso de Match-Case",
+      "peso": 10,
+      "puntos": 10,
+      "requisitos": [
+        {"codigo": "MATCH-01", "descripcion": "Uso de match con variable de opción", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MATCH-02", "descripcion": "Implementación de case \"1\": para carga de datos", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-03", "descripcion": "Implementación de case \"2\": para mostrar resumen", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-04", "descripcion": "Implementación de case \"3\": para análisis", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-05", "descripcion": "Implementación de case \"4\": para simulación", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-06", "descripcion": "Implementación de case \"0\": para salir", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "MATCH-07", "descripcion": "Implementación de case _: para opción inválida", "obligatorio": true, "puntos": 1.0}
+      ],
+      "penalizaciones": [
+        {"situacion": "Usa if-elif-else en lugar de match-case para el menú", "penalizacion": -10},
+        {"situacion": "Falta el caso default case _:", "penalizacion": -2},
+        {"situacion": "Match-case fuera del bucle while", "penalizacion": -3}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "10 pts", "descripcion": "Match-case implementado correctamente con todos los casos y caso default"},
+        {"nivel": "Muy Bueno", "rango": "8-9 pts", "descripcion": "Match-case correcto con mínimos desvíos"},
+        {"nivel": "Bueno", "rango": "6-7 pts", "descripcion": "Match-case funcional pero incompleto (falta algún case)"},
+        {"nivel": "Regular", "rango": "3-5 pts", "descripcion": "Match-case con errores significativos de sintaxis o lógica"},
+        {"nivel": "Insuficiente", "rango": "0-2 pts", "descripcion": "No usa match-case o está completamente incorrecto"}
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Estructuras Repetitivas",
+      "peso": 20,
+      "puntos": 20,
+      "requisitos": [
+        {"codigo": "REP-01", "descripcion": "Bucle while True para menú principal", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "REP-02", "descripcion": "while para validación de población (> 0)", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "REP-03", "descripcion": "while para validación de superficie (> 0)", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "REP-04", "descripcion": "while para validación de años a simular (> 0)", "obligatorio": false, "puntos": 2.0},
+        {"codigo": "REP-05", "descripcion": "Bucle for con range() para simulación", "obligatorio": true, "puntos": 5.0},
+        {"codigo": "REP-06", "descripcion": "Uso correcto de break para salir del menú", "obligatorio": true, "puntos": 3.0}
+      ],
+      "penalizaciones": [
+        {"situacion": "Bucle infinito sin posibilidad de salida", "penalizacion": -5},
+        {"situacion": "Usa while en lugar de for para simulación", "penalizacion": -3},
+        {"situacion": "No valida entradas numéricas", "penalizacion": -3}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "20 pts", "descripcion": "While para menú y todas las validaciones, for para simulación, condiciones correctas"},
+        {"nivel": "Muy Bueno", "rango": "16-19 pts", "descripcion": "Ambas estructuras correctas con mínimos errores"},
+        {"nivel": "Bueno", "rango": "12-15 pts", "descripcion": "Estructuras funcionales pero con problemas menores"},
+        {"nivel": "Regular", "rango": "6-11 pts", "descripcion": "Falta alguna estructura requerida o hay errores lógicos"},
+        {"nivel": "Insuficiente", "rango": "0-5 pts", "descripcion": "Repetitivas incorrectas, ausentes o bucles infinitos"}
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Menú Funcional y Validado",
+      "peso": 15,
+      "puntos": 15,
+      "requisitos": [
+        {"codigo": "MENU-01", "descripcion": "Menú muestra todas las opciones claramente", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MENU-02", "descripcion": "Menú se repite después de cada operación", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MENU-03", "descripcion": "Opción 1 funciona correctamente (carga datos)", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MENU-04", "descripcion": "Opción 2 funciona correctamente (muestra resumen)", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MENU-05", "descripcion": "Opción 3 funciona correctamente (análisis)", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MENU-06", "descripcion": "Opción 4 funciona correctamente (simulación)", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MENU-07", "descripcion": "Opción 0 finaliza el programa correctamente", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MENU-08", "descripcion": "Valida que haya datos antes de opciones 2, 3 y 4", "obligatorio": true, "puntos": 1.5}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Menú completo, repetitivo, todas las opciones funcionales, validación de datos"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Menú funcional con todas las opciones implementadas"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Menú funcional con la mayoría de opciones"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Menú básico con opciones faltantes o errores"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "Menú no funcional o muy incompleto"}
+      ]
+    },
+    {
+      "id": 7,
+      "nombre": "Claridad, Prolijidad y Estilo",
+      "peso": 5,
+      "puntos": 5,
+      "requisitos": [
+        {"codigo": "ESTILO-01", "descripcion": "Indentación consistente (4 espacios)", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "ESTILO-02", "descripcion": "Comentarios explicativos en secciones clave", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "ESTILO-03", "descripcion": "Estructura visual clara y organizada", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "ESTILO-04", "descripcion": "Mensajes al usuario claros y profesionales", "obligatorio": true, "puntos": 1.0}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "5 pts", "descripcion": "Código perfectamente indentado, comentarios útiles, estructura clara"},
+        {"nivel": "Muy Bueno", "rango": "4 pts", "descripcion": "Código prolijo con buena estructura general"},
+        {"nivel": "Bueno", "rango": "3 pts", "descripcion": "Código legible pero con problemas menores de formato"},
+        {"nivel": "Regular", "rango": "2 pts", "descripcion": "Problemas de indentación o falta de claridad"},
+        {"nivel": "Insuficiente", "rango": "0-1 pts", "descripcion": "Código desordenado, sin comentarios, difícil de leer"}
+      ]
+    }
+  ],
+  "restricciones": {
+    "elementos_prohibidos": [
+      {"elemento": "Uso de listas", "penalizacion": -15},
+      {"elemento": "Uso de diccionarios", "penalizacion": -15},
+      {"elemento": "Uso de funciones propias (def)", "penalizacion": -15},
+      {"elemento": "Uso de archivos (CSV, TXT, etc.)", "penalizacion": -10},
+      {"elemento": "Uso de librerías externas (excepto math)", "penalizacion": -10},
+      {"elemento": "Código copiado de otro estudiante", "penalizacion": "0 pts + Sanción académica"}
+    ],
+    "penalizaciones_adicionales": [
+      {"situacion": "El programa no ejecuta (errores de sintaxis)", "penalizacion": -20},
+      {"situacion": "El programa tiene errores de ejecución graves", "penalizacion": -10},
+      {"situacion": "No se presenta el informe escrito", "penalizacion": -10},
+      {"situacion": "Informe incompleto", "penalizacion": -5},
+      {"situacion": "No se presentan capturas de pantalla", "penalizacion": -5}
+    ]
+  },
+  "defensa_oral": {
+    "obligatoria": true,
+    "importancia": "Sin defensa oral aprobada, la nota del trabajo será 0 (cero) independientemente del puntaje obtenido en el código",
+    "aspectos_evaluados": [
+      {"aspecto": "Comprensión del código", "descripcion": "Explicar cada línea y su propósito", "impacto": "Puede reducir nota si no comprende"},
+      {"aspecto": "Conceptos teóricos", "descripcion": "Definir variables, secuenciales, condicionales, repetitivas", "impacto": "Puede reducir nota si no sabe"},
+      {"aspecto": "Decisiones de diseño", "descripcion": "Justificar elecciones de implementación", "impacto": "Evaluación cualitativa"},
+      {"aspecto": "Modificaciones en vivo", "descripcion": "Realizar cambios solicitados por el docente", "impacto": "Puede reducir nota si no puede"},
+      {"aspecto": "Vocabulario técnico", "descripcion": "Uso correcto de terminología", "impacto": "Evaluación cualitativa"}
+    ],
+    "preguntas_tipicas": [
+      "¿Qué es una variable y cuáles usaste?",
+      "¿Por qué usaste while para validar y no otra estructura?",
+      "Explicá cómo funciona el match-case en tu menú",
+      "¿Cuál es la diferencia entre if-elif-else y condicionales anidadas?",
+      "¿Cómo funciona el for en la simulación?",
+      "¿Qué pasa si cambio esta condición? (modificación en vivo)",
+      "¿Por qué elegiste ese nombre para esta variable?",
+      "¿Cómo validaste que los datos sean correctos?"
+    ],
+    "resultados": [
+      {"resultado": "Aprobada", "consecuencia": "Se mantiene el puntaje del trabajo"},
+      {"resultado": "Aprobada con observaciones", "consecuencia": "Se puede reducir hasta 20% del puntaje"},
+      {"resultado": "No aprobada", "consecuencia": "Nota final: 0 (cero) - Debe rehacer el trabajo"}
+    ]
+  },
+  "conversion_nota": [
+    {"puntaje_min": 95, "puntaje_max": 100, "nota": 10, "situacion": "Excelente"},
+    {"puntaje_min": 85, "puntaje_max": 94, "nota": 9, "situacion": "Muy Bueno"},
+    {"puntaje_min": 75, "puntaje_max": 84, "nota": 8, "situacion": "Muy Bueno"},
+    {"puntaje_min": 65, "puntaje_max": 74, "nota": 7, "situacion": "Bueno"},
+    {"puntaje_min": 60, "puntaje_max": 64, "nota": 6, "situacion": "Aprobado"},
+    {"puntaje_min": 50, "puntaje_max": 59, "nota": 5, "situacion": "Insuficiente"},
+    {"puntaje_min": 40, "puntaje_max": 49, "nota": 4, "situacion": "Insuficiente"},
+    {"puntaje_min": 30, "puntaje_max": 39, "nota": 3, "situacion": "Insuficiente"},
+    {"puntaje_min": 20, "puntaje_max": 29, "nota": 2, "situacion": "Insuficiente"},
+    {"puntaje_min": 0, "puntaje_max": 19, "nota": 1, "situacion": "Insuficiente"}
+  ]
+}

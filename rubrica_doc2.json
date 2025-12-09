@@ -1,0 +1,336 @@
+{
+  "rubrica": {
+    "nombre": "Trabajo Práctico Integrador Documento 2",
+    "descripcion": "Sistema de Análisis Demográfico de Países - Refactorización con Funciones",
+    "materia": "Programación 1",
+    "puntaje_total": 100,
+    "nota_aprobacion": 60,
+    "requisito_adicional": "Defensa oral obligatoria"
+  },
+  "criterios": [
+    {
+      "id": 1,
+      "nombre": "Modularización con Funciones",
+      "peso": 30,
+      "puntos": 30,
+      "requisitos": [
+        {"codigo": "FUNC-01", "descripcion": "Implementación de mostrar_menu()", "obligatorio": true, "puntos": 3.0, "detalle": "No recibe parámetros, no retorna valor"},
+        {"codigo": "FUNC-02", "descripcion": "Implementación de leer_opcion_menu()", "obligatorio": true, "puntos": 3.0, "detalle": "No recibe parámetros, retorna string"},
+        {"codigo": "FUNC-03", "descripcion": "Implementación de cargar_datos_pais()", "obligatorio": true, "puntos": 6.0, "detalle": "Retorna tupla con 4 valores"},
+        {"codigo": "FUNC-04", "descripcion": "Implementación de mostrar_resumen()", "obligatorio": true, "puntos": 5.0, "detalle": "Recibe 4 parámetros"},
+        {"codigo": "FUNC-05", "descripcion": "Implementación de analizar_demografia()", "obligatorio": true, "puntos": 5.0, "detalle": "Recibe 3 parámetros"},
+        {"codigo": "FUNC-06", "descripcion": "Implementación de simular_crecimiento()", "obligatorio": true, "puntos": 5.0, "detalle": "Recibe 1 parámetro"},
+        {"codigo": "FUNC-07", "descripcion": "Implementación de main()", "obligatorio": true, "puntos": 3.0, "detalle": "Orquesta todo el programa"}
+      ],
+      "funciones_detalle": {
+        "mostrar_menu": {
+          "parametros": "Ninguno",
+          "retorno": "None",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 1.0},
+            {"requisito": "No recibe parámetros", "puntos": 0.5},
+            {"requisito": "No retorna valor (None implícito)", "puntos": 0.5},
+            {"requisito": "Muestra todas las opciones del menú (0-4)", "puntos": 1.0}
+          ]
+        },
+        "leer_opcion_menu": {
+          "parametros": "Ninguno",
+          "retorno": "str",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 1.0},
+            {"requisito": "No recibe parámetros", "puntos": 0.5},
+            {"requisito": "Retorna un string con la opción", "puntos": 1.0},
+            {"requisito": "Usa input() para leer la opción", "puntos": 0.5}
+          ]
+        },
+        "cargar_datos_pais": {
+          "parametros": "Ninguno",
+          "retorno": "tuple (4 elementos)",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 1.0},
+            {"requisito": "No recibe parámetros", "puntos": 0.5},
+            {"requisito": "Solicita los 4 datos (nombre, población, superficie, continente)", "puntos": 1.5},
+            {"requisito": "Valida población con while + try/except", "puntos": 1.0},
+            {"requisito": "Valida superficie con while + try/except", "puntos": 1.0},
+            {"requisito": "Retorna una tupla con los 4 valores", "puntos": 1.0}
+          ]
+        },
+        "mostrar_resumen": {
+          "parametros": "nombre, poblacion, superficie, continente",
+          "retorno": "None",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 1.0},
+            {"requisito": "Recibe 4 parámetros (nombre, poblacion, superficie, continente)", "puntos": 1.0},
+            {"requisito": "Verifica si los datos son None", "puntos": 1.0},
+            {"requisito": "Calcula y muestra la densidad poblacional", "puntos": 1.0},
+            {"requisito": "Muestra toda la información formateada", "puntos": 1.0}
+          ]
+        },
+        "analizar_demografia": {
+          "parametros": "poblacion, superficie, continente",
+          "retorno": "None",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 1.0},
+            {"requisito": "Recibe 3 parámetros (poblacion, superficie, continente)", "puntos": 0.5},
+            {"requisito": "Verifica si los datos son None", "puntos": 0.5},
+            {"requisito": "Contiene if simple (población > 10M)", "puntos": 0.75},
+            {"requisito": "Contiene if-else (superficie grande/pequeña)", "puntos": 0.75},
+            {"requisito": "Contiene if-elif-else (clasificación poblacional)", "puntos": 0.75},
+            {"requisito": "Contiene condicionales anidadas (análisis América)", "puntos": 0.75}
+          ]
+        },
+        "simular_crecimiento": {
+          "parametros": "poblacion",
+          "retorno": "None",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 1.0},
+            {"requisito": "Recibe 1 parámetro (poblacion)", "puntos": 0.5},
+            {"requisito": "Verifica si los datos son None", "puntos": 0.5},
+            {"requisito": "Solicita años con try/except", "puntos": 1.0},
+            {"requisito": "Solicita tasa con try/except", "puntos": 1.0},
+            {"requisito": "Usa bucle for con range() para simulación", "puntos": 1.0}
+          ]
+        },
+        "main": {
+          "parametros": "Ninguno",
+          "retorno": "None",
+          "requisitos_puntos": [
+            {"requisito": "Función definida correctamente con def", "puntos": 0.5},
+            {"requisito": "Inicializa las 4 variables como None", "puntos": 0.5},
+            {"requisito": "Contiene el bucle while True", "puntos": 0.5},
+            {"requisito": "Llama a mostrar_menu() y leer_opcion_menu()", "puntos": 0.5},
+            {"requisito": "Contiene match-case para las opciones", "puntos": 0.5},
+            {"requisito": "Usa if __name__ == \"__main__\": main()", "puntos": 0.5}
+          ]
+        }
+      },
+      "escala": [
+        {"nivel": "Excelente", "rango": "30 pts", "descripcion": "Todas las funciones implementadas correctamente con responsabilidad única, alta cohesión y bajo acoplamiento"},
+        {"nivel": "Muy Bueno", "rango": "24-29 pts", "descripcion": "Funciones bien definidas con mínimas mejoras posibles"},
+        {"nivel": "Bueno", "rango": "18-23 pts", "descripcion": "Mayoría de funciones correctas, alguna mezcla de responsabilidades"},
+        {"nivel": "Regular", "rango": "10-17 pts", "descripcion": "Funciones presentes pero mal organizadas o incompletas"},
+        {"nivel": "Insuficiente", "rango": "0-9 pts", "descripcion": "Sin modularización adecuada o código mayormente monolítico"}
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Manejo de Excepciones",
+      "peso": 20,
+      "puntos": 20,
+      "requisitos": [
+        {"codigo": "EXC-01", "descripcion": "try/except ValueError en lectura de población", "obligatorio": true, "puntos": 5.0},
+        {"codigo": "EXC-02", "descripcion": "try/except ValueError en lectura de superficie", "obligatorio": true, "puntos": 5.0},
+        {"codigo": "EXC-03", "descripcion": "try/except ValueError en lectura de años", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "EXC-04", "descripcion": "try/except ValueError en lectura de tasa", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "EXC-05", "descripcion": "Mensajes de error claros y amigables", "obligatorio": true, "puntos": 2.0}
+      ],
+      "patron_validacion": "while True: try: valor = int(input()); if valor <= 0: print('Error'); else: break; except ValueError: print('Error')",
+      "penalizaciones": [
+        {"situacion": "Usar solo while sin try/except", "penalizacion": -3},
+        {"situacion": "except genérico sin especificar ValueError", "penalizacion": -1},
+        {"situacion": "El programa crashea con entrada 'abc'", "penalizacion": -5}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "20 pts", "descripcion": "try/except en todas las entradas numéricas, mensajes claros, manejo robusto"},
+        {"nivel": "Muy Bueno", "rango": "16-19 pts", "descripcion": "Excepciones en la mayoría de puntos críticos"},
+        {"nivel": "Bueno", "rango": "12-15 pts", "descripcion": "Excepciones básicas implementadas"},
+        {"nivel": "Regular", "rango": "6-11 pts", "descripcion": "Algunas excepciones, faltan casos importantes"},
+        {"nivel": "Insuficiente", "rango": "0-5 pts", "descripcion": "Sin manejo de excepciones o implementación incorrecta"}
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Parámetros y Valores de Retorno",
+      "peso": 15,
+      "puntos": 15,
+      "requisitos": [
+        {"codigo": "PARAM-01", "descripcion": "mostrar_resumen() recibe 4 parámetros correctos", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "PARAM-02", "descripcion": "analizar_demografia() recibe 3 parámetros correctos", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "PARAM-03", "descripcion": "simular_crecimiento() recibe 1 parámetro (poblacion)", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "PARAM-04", "descripcion": "cargar_datos_pais() retorna tupla de 4 elementos", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "PARAM-05", "descripcion": "Desempaquetado correcto de tupla en main()", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "PARAM-06", "descripcion": "No usa variables globales para pasar datos", "obligatorio": true, "puntos": 2.0}
+      ],
+      "flujo_datos": {
+        "mostrar_menu": {"parametros": "Ninguno", "retorno": "None"},
+        "leer_opcion_menu": {"parametros": "Ninguno", "retorno": "str"},
+        "cargar_datos_pais": {"parametros": "Ninguno", "retorno": "tuple (4 elementos)"},
+        "mostrar_resumen": {"parametros": "nombre, poblacion, superficie, continente", "retorno": "None"},
+        "analizar_demografia": {"parametros": "poblacion, superficie, continente", "retorno": "None"},
+        "simular_crecimiento": {"parametros": "poblacion", "retorno": "None"},
+        "main": {"parametros": "Ninguno", "retorno": "None"}
+      },
+      "penalizaciones": [
+        {"situacion": "Usar variables globales para datos del país", "penalizacion": -5},
+        {"situacion": "Función que debería recibir parámetros no los recibe", "penalizacion": -2},
+        {"situacion": "Función que debería retornar valor no lo hace", "penalizacion": -2}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Paso de datos correcto entre funciones, retornos apropiados, sin variables globales"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Parámetros y retornos correctos con mínimos desvíos"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Mayoría de funciones con parámetros correctos"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Uso parcial de parámetros, algunas variables globales"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "Dependencia excesiva de variables globales o paso incorrecto"}
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Conservación de la Lógica del Documento 1",
+      "peso": 15,
+      "puntos": 15,
+      "requisitos": [
+        {"codigo": "LOG-01", "descripcion": "Opción 1: Carga de datos funcional", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "LOG-02", "descripcion": "Opción 2: Resumen con densidad", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "LOG-03", "descripcion": "Opción 3: Análisis con 4 tipos de condicionales", "obligatorio": true, "puntos": 4.0},
+        {"codigo": "LOG-04", "descripcion": "Opción 4: Simulación con bucle for", "obligatorio": true, "puntos": 3.0},
+        {"codigo": "LOG-05", "descripcion": "Validación de datos positivos (población, superficie)", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "LOG-06", "descripcion": "Verificación de datos no cargados (None)", "obligatorio": true, "puntos": 2.0}
+      ],
+      "condicionales_requeridas": [
+        {"tipo": "if simple", "implementacion": "población > 10,000,000", "puntos": 1.0},
+        {"tipo": "if-else", "implementacion": "superficie > 1,000,000 km²", "puntos": 1.0},
+        {"tipo": "if-elif-else", "implementacion": "clasificación poblacional (50M, 10M)", "puntos": 1.0},
+        {"tipo": "Anidadas", "implementacion": "análisis regional América (30M)", "puntos": 1.0}
+      ],
+      "simulacion_requisitos": [
+        {"requisito": "Uso de for con range(1, anios + 1)", "puntos": 1.0},
+        {"requisito": "Cálculo acumulativo correcto", "puntos": 1.0},
+        {"requisito": "Variable auxiliar para no modificar población original", "puntos": 1.0}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "15 pts", "descripcion": "Toda la funcionalidad del Documento 1 presente y funcionando correctamente"},
+        {"nivel": "Muy Bueno", "rango": "12-14 pts", "descripcion": "Funcionalidad completa con mínimas diferencias"},
+        {"nivel": "Bueno", "rango": "9-11 pts", "descripcion": "Mayoría de funcionalidades presentes"},
+        {"nivel": "Regular", "rango": "5-8 pts", "descripcion": "Faltan algunas funcionalidades importantes"},
+        {"nivel": "Insuficiente", "rango": "0-4 pts", "descripcion": "Funcionalidad muy incompleta o incorrecta"}
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Uso de Match-Case en main()",
+      "peso": 10,
+      "puntos": 10,
+      "requisitos": [
+        {"codigo": "MATCH-01", "descripcion": "match-case ubicado dentro de main()", "obligatorio": true, "puntos": 2.0},
+        {"codigo": "MATCH-02", "descripcion": "case \"1\": llama a cargar_datos_pais()", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-03", "descripcion": "case \"2\": llama a mostrar_resumen()", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-04", "descripcion": "case \"3\": llama a analizar_demografia()", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-05", "descripcion": "case \"4\": llama a simular_crecimiento()", "obligatorio": true, "puntos": 1.5},
+        {"codigo": "MATCH-06", "descripcion": "case \"0\": usa break para salir", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "MATCH-07", "descripcion": "case _: maneja opciones inválidas", "obligatorio": true, "puntos": 1.0}
+      ],
+      "penalizaciones": [
+        {"situacion": "match-case fuera de main()", "penalizacion": -5},
+        {"situacion": "Usa if-elif-else en lugar de match-case", "penalizacion": -10},
+        {"situacion": "Falta case _:", "penalizacion": -2},
+        {"situacion": "Código de las opciones dentro de los case (no modularizado)", "penalizacion": -3}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "10 pts", "descripcion": "match-case correcto dentro de main(), todos los casos, llama funciones correctas"},
+        {"nivel": "Muy Bueno", "rango": "8-9 pts", "descripcion": "Match-case correcto con mínimos desvíos"},
+        {"nivel": "Bueno", "rango": "6-7 pts", "descripcion": "Match-case funcional"},
+        {"nivel": "Regular", "rango": "3-5 pts", "descripcion": "Match-case con errores"},
+        {"nivel": "Insuficiente", "rango": "0-2 pts", "descripcion": "No usa match-case o está fuera de main()"}
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Documentación y Estilo",
+      "peso": 10,
+      "puntos": 10,
+      "requisitos": [
+        {"codigo": "DOC-01", "descripcion": "Docstring en mostrar_menu()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-02", "descripcion": "Docstring en leer_opcion_menu()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-03", "descripcion": "Docstring en cargar_datos_pais()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-04", "descripcion": "Docstring en mostrar_resumen()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-05", "descripcion": "Docstring en analizar_demografia()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-06", "descripcion": "Docstring en simular_crecimiento()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-07", "descripcion": "Docstring en main()", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-08", "descripcion": "Indentación consistente (4 espacios)", "obligatorio": true, "puntos": 1.0},
+        {"codigo": "DOC-09", "descripcion": "Comentarios en secciones clave", "obligatorio": false, "puntos": 1.0},
+        {"codigo": "DOC-10", "descripcion": "Encabezado del programa con información", "obligatorio": false, "puntos": 1.0}
+      ],
+      "escala": [
+        {"nivel": "Excelente", "rango": "10 pts", "descripcion": "Docstrings en todas las funciones, código legible, bien comentado, indentación perfecta"},
+        {"nivel": "Muy Bueno", "rango": "8-9 pts", "descripcion": "Buena documentación con pequeñas omisiones"},
+        {"nivel": "Bueno", "rango": "6-7 pts", "descripcion": "Documentación básica presente"},
+        {"nivel": "Regular", "rango": "3-5 pts", "descripcion": "Poca documentación o problemas de formato"},
+        {"nivel": "Insuficiente", "rango": "0-2 pts", "descripcion": "Sin documentación o código ilegible"}
+      ]
+    }
+  ],
+  "restricciones": {
+    "elementos_prohibidos": [
+      {"elemento": "Uso de listas", "penalizacion": -15},
+      {"elemento": "Uso de diccionarios", "penalizacion": -15},
+      {"elemento": "Uso de clases (class)", "penalizacion": -15},
+      {"elemento": "Uso de archivos (CSV, TXT, etc.)", "penalizacion": -10},
+      {"elemento": "Uso de librerías externas (excepto math)", "penalizacion": -10},
+      {"elemento": "Código copiado de otro estudiante", "penalizacion": "0 pts + Sanción académica"}
+    ],
+    "elementos_obligatorios": [
+      {"elemento": "Funciones (def)", "penalizacion_si_falta": -30},
+      {"elemento": "try/except", "penalizacion_si_falta": -20},
+      {"elemento": "match-case en menú", "penalizacion_si_falta": -10},
+      {"elemento": "if __name__ == \"__main__\"", "penalizacion_si_falta": -3}
+    ],
+    "penalizaciones_adicionales": [
+      {"situacion": "El programa no ejecuta (errores de sintaxis)", "penalizacion": -20},
+      {"situacion": "El programa tiene errores de ejecución graves", "penalizacion": -10},
+      {"situacion": "No se presenta el informe escrito", "penalizacion": -10},
+      {"situacion": "Informe incompleto", "penalizacion": -5},
+      {"situacion": "No se presentan capturas de pantalla", "penalizacion": -5}
+    ]
+  },
+  "defensa_oral": {
+    "obligatoria": true,
+    "importancia": "Sin defensa oral aprobada, la nota del trabajo será 0 (cero) independientemente del puntaje obtenido en el código",
+    "aspectos_evaluados": [
+      {"aspecto": "Comprensión de funciones", "descripcion": "Explicar qué hace cada función, sus parámetros y retornos", "impacto": "Puede reducir nota si no comprende"},
+      {"aspecto": "Manejo de excepciones", "descripcion": "Explicar dónde y por qué usa try/except", "impacto": "Puede reducir nota si no sabe"},
+      {"aspecto": "Flujo de datos", "descripcion": "Explicar cómo pasan los datos entre funciones", "impacto": "Evaluación cualitativa"},
+      {"aspecto": "Comparación con Doc. 1", "descripcion": "Justificar las mejoras de la refactorización", "impacto": "Evaluación cualitativa"},
+      {"aspecto": "Modificaciones en vivo", "descripcion": "Realizar cambios solicitados por el docente", "impacto": "Puede reducir nota si no puede"}
+    ],
+    "preguntas_tipicas": [
+      "¿Qué es una función y cuáles creaste en tu programa?",
+      "¿Por qué separaste el código en funciones?",
+      "¿Qué parámetros recibe cargar_datos_pais() y qué retorna?",
+      "¿Qué es una excepción y cómo las manejaste?",
+      "¿Qué pasa si el usuario ingresa 'abc' como población?",
+      "¿Cuál es la diferencia entre ValueError y otras excepciones?",
+      "¿Por qué main() es importante?",
+      "¿Qué hace if __name__ == \"__main__\"?",
+      "¿Cómo mejoró el código respecto al Documento 1?",
+      "¿Qué pasaría si quito el try/except? (modificación en vivo)",
+      "¿Por qué usas parámetros en lugar de variables globales?",
+      "¿Qué ventajas tiene la versión con funciones?"
+    ],
+    "resultados": [
+      {"resultado": "Aprobada", "consecuencia": "Se mantiene el puntaje del trabajo"},
+      {"resultado": "Aprobada con observaciones", "consecuencia": "Se puede reducir hasta 20% del puntaje"},
+      {"resultado": "No aprobada", "consecuencia": "Nota final: 0 (cero) - Debe rehacer el trabajo"}
+    ]
+  },
+  "comparacion_doc1_vs_doc2": [
+    {"aspecto": "Funciones def", "doc1": "Prohibido", "doc2": "Obligatorio"},
+    {"aspecto": "try/except", "doc1": "No usado", "doc2": "Obligatorio"},
+    {"aspecto": "Validación", "doc1": "Solo while", "doc2": "while + try/except"},
+    {"aspecto": "Estructura", "doc1": "Código monolítico", "doc2": "Funciones modulares"},
+    {"aspecto": "match-case", "doc1": "En el código principal", "doc2": "Dentro de main()"},
+    {"aspecto": "Variables", "doc1": "Globales en el script", "doc2": "Locales en main()"},
+    {"aspecto": "Paso de datos", "doc1": "Directo en variables", "doc2": "Vía parámetros y retornos"}
+  ],
+  "conversion_nota": [
+    {"puntaje_min": 95, "puntaje_max": 100, "nota": 10, "situacion": "Excelente"},
+    {"puntaje_min": 85, "puntaje_max": 94, "nota": 9, "situacion": "Muy Bueno"},
+    {"puntaje_min": 75, "puntaje_max": 84, "nota": 8, "situacion": "Muy Bueno"},
+    {"puntaje_min": 65, "puntaje_max": 74, "nota": 7, "situacion": "Bueno"},
+    {"puntaje_min": 60, "puntaje_max": 64, "nota": 6, "situacion": "Aprobado"},
+    {"puntaje_min": 50, "puntaje_max": 59, "nota": 5, "situacion": "Insuficiente"},
+    {"puntaje_min": 40, "puntaje_max": 49, "nota": 4, "situacion": "Insuficiente"},
+    {"puntaje_min": 30, "puntaje_max": 39, "nota": 3, "situacion": "Insuficiente"},
+    {"puntaje_min": 20, "puntaje_max": 29, "nota": 2, "situacion": "Insuficiente"},
+    {"puntaje_min": 0, "puntaje_max": 19, "nota": 1, "situacion": "Insuficiente"}
+  ]
+}
